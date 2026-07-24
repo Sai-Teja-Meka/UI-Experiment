@@ -43,10 +43,15 @@ REALMS.forEach((r, k) => {
     const on = () => {
       renderer.highlight = k;
       rows.forEach((row, i) => row.classList.toggle("is-active", i === k));
+      // The animated form repaints every frame, so the highlight lands on its
+      // own. The reduced-motion form has no loop — repaint the one static frame
+      // here, or the armillary would never answer focus/hover.
+      if (reduced) renderer.draw(world, 0, true);
     };
     const off = () => {
       renderer.highlight = null;
       rows.forEach((row) => row.classList.remove("is-active"));
+      if (reduced) renderer.draw(world, 0, true);
     };
     li.addEventListener("mouseenter", on);
     li.addEventListener("mouseleave", off);
