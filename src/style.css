@@ -14,6 +14,10 @@
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
   --serif: "Noto Serif SC", "Songti SC", serif;
   --sans: "Inter", system-ui, sans-serif;
+
+  /* Per-weight easing — the instrument settles; hairlines snap. */
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1); /* expo-out, heavy reveal */
+  --ease-hair: cubic-bezier(0.33, 1, 0.68, 1); /* quick, light hover */
 }
 
 * {
@@ -75,23 +79,38 @@ body {
 .mark-text {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 }
 .wordmark {
   margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 0.92;
+  letter-spacing: 0.16em;
+  text-indent: 0.16em;
+  color: var(--porcelain);
+}
+.wordmark-sub {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.wordmark-latin {
   font-family: var(--mono);
   font-weight: 500;
-  font-size: clamp(15px, 1.5vw, 20px);
-  letter-spacing: 0.34em;
-  color: var(--porcelain);
-  text-indent: 0.34em;
-}
-.tagline {
-  margin: 0;
-  font-family: var(--sans);
-  font-size: 12.5px;
-  letter-spacing: 0.01em;
+  font-size: 11.5px;
+  letter-spacing: 0.4em;
+  text-indent: 0.4em;
   color: var(--bronze);
+}
+.wordmark-gloss {
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  color: var(--bronze-soft);
 }
 .epoch-badge {
   display: flex;
@@ -135,6 +154,11 @@ body {
   grid-area: stage;
   position: relative;
   min-height: 62vh;
+  border: 1px solid rgba(138, 117, 80, 0.14);
+  border-radius: 6px;
+  background:
+    radial-gradient(120% 100% at 50% 46%, rgba(74, 64, 48, 0.16) 0%, transparent 60%);
+  overflow: hidden;
 }
 #armillary {
   position: absolute;
@@ -143,6 +167,40 @@ body {
   height: 100%;
   display: block;
 }
+
+/* instrument frame — corner registration brackets ground the field */
+.frame {
+  position: absolute;
+  inset: 14px;
+  pointer-events: none;
+}
+.reg {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 1px solid rgba(138, 117, 80, 0.5);
+}
+.reg--tl { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+.reg--tr { top: 0; right: 0; border-left: 0; border-bottom: 0; }
+.reg--bl { bottom: 0; left: 0; border-right: 0; border-top: 0; }
+.reg--br { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+
+/* engraved nameplate — the instrument identifies itself */
+.nameplate {
+  position: absolute;
+  left: 22px;
+  bottom: 20px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--bronze-soft);
+  pointer-events: none;
+}
+.nameplate .np-sep { color: rgba(138, 117, 80, 0.45); }
 
 /* ---------------- readout ---------------- */
 .readout {
@@ -235,7 +293,10 @@ body {
   border-top: 1px solid rgba(138, 117, 80, 0.22);
   background: linear-gradient(90deg, rgba(138, 117, 80, 0.22) var(--share), transparent var(--share));
   cursor: default;
-  transition: background-color 0.18s ease;
+  box-shadow: inset 0 0 0 rgba(138, 117, 80, 0);
+  transition:
+    background-color 0.28s var(--ease-hair),
+    box-shadow 0.28s var(--ease-hair);
   scroll-margin: 8px;
 }
 .led-row:first-child { border-top: 0; }
@@ -276,7 +337,11 @@ body {
 .led-row[tabindex]:hover,
 .led-row[tabindex]:focus-visible {
   background-color: rgba(138, 117, 80, 0.16);
+  box-shadow: inset 2px 0 0 var(--bronze);
   outline: none;
+}
+.led-row[tabindex]:active {
+  background-color: rgba(138, 117, 80, 0.24);
 }
 .led-row[tabindex]:focus-visible {
   outline: 2px solid var(--cinnabar);
@@ -293,14 +358,130 @@ body {
 .led-row--sealed .led-pop { color: var(--cinnabar); font-weight: 600; }
 .led-row--sealed .led-meta i { color: var(--cinnabar); }
 
+/* ---------------- legend — reading the field ---------------- */
+.legend {
+  border-top: 1px solid rgba(138, 117, 80, 0.22);
+  padding-top: 14px;
+}
+.legend-h {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--bronze-ink);
+  margin-bottom: 10px;
+}
+.legend ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  line-height: 1.3;
+  color: var(--bronze-ink);
+}
+.gl {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  position: relative;
+}
+.gl--agent::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 1px solid var(--bronze);
+}
+.gl--pulse::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(181, 55, 42, 0.4) 0%, transparent 70%);
+}
+.gl--pulse::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 1px solid var(--bronze);
+}
+.gl--seal {
+  border: 1px solid var(--cinnabar);
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(45deg, transparent 0 2px, rgba(181, 55, 42, 0.5) 2px 3px),
+    #0e0c08;
+}
+
 .colophon {
-  margin: 2px 0 0;
+  margin: 0;
+  margin-top: auto;
   font-family: var(--sans);
   font-size: 12px;
   line-height: 1.55;
   color: var(--bronze-ink);
   border-top: 1px solid rgba(138, 117, 80, 0.22);
   padding-top: 14px;
+}
+
+/* ---------------- power-on orchestration ---------------- */
+/* One choreographed moment: the housing settles, then the readout comes
+   online line by line, like an instrument being switched on. */
+.mark,
+.epoch-badge,
+.stage {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.72s var(--ease-settle),
+    transform 0.72s var(--ease-settle);
+}
+.readout { opacity: 0; transition: opacity 0.6s var(--ease-settle); }
+
+.is-lit .mark,
+.is-lit .epoch-badge,
+.is-lit .stage {
+  opacity: 1;
+  transform: none;
+}
+.is-lit .readout { opacity: 1; }
+.is-lit .mark { transition-delay: 0.06s; }
+.is-lit .stage { transition-delay: 0.12s; }
+.is-lit .epoch-badge { transition-delay: 0.2s; }
+.is-lit .readout { transition-delay: 0.34s; }
+
+.is-lit .tile,
+.is-lit .led-row,
+.is-lit .legend,
+.is-lit .colophon {
+  animation: rowlit 0.5s var(--ease-settle) both;
+}
+.is-lit .tile:nth-child(1) { animation-delay: 0.42s; }
+.is-lit .tile:nth-child(2) { animation-delay: 0.48s; }
+.is-lit .tile:nth-child(3) { animation-delay: 0.54s; }
+.is-lit .tile:nth-child(4) { animation-delay: 0.6s; }
+.is-lit .led-row:nth-child(1) { animation-delay: 0.62s; }
+.is-lit .led-row:nth-child(2) { animation-delay: 0.68s; }
+.is-lit .led-row:nth-child(3) { animation-delay: 0.74s; }
+.is-lit .led-row:nth-child(4) { animation-delay: 0.8s; }
+.is-lit .led-row:nth-child(5) { animation-delay: 0.86s; }
+.is-lit .legend { animation-delay: 0.9s; }
+.is-lit .colophon { animation-delay: 0.96s; }
+@keyframes rowlit {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: none; }
 }
 
 /* ---------------- responsive ---------------- */
@@ -323,6 +504,8 @@ body {
   .metrics { grid-template-columns: 1fr 1fr; }
   .tile--wide { grid-column: 1 / -1; }
   .rail { flex-wrap: wrap; }
+  /* keep the sealed 化神 cap pure — no engineering metadata over it */
+  .nameplate { display: none; }
 }
 
 @media (max-width: 420px) {
@@ -332,4 +515,19 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .epoch-badge .live::before { animation: none; }
+  /* no power-on choreography — everything is present, immediately. */
+  .mark,
+  .epoch-badge,
+  .stage,
+  .readout {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .tile,
+  .led-row,
+  .legend,
+  .colophon {
+    animation: none;
+  }
 }

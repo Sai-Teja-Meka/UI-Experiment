@@ -85,6 +85,9 @@ function frame(now: number) {
 
 function boot() {
   renderer.resize();
+  // trigger the one orchestrated power-on the frame after layout settles
+  const instrument = document.querySelector(".instrument");
+  requestAnimationFrame(() => instrument?.classList.add("is-lit"));
   if (reduced) {
     const live = document.querySelector("[data-live]") as HTMLElement | null;
     if (live) {
