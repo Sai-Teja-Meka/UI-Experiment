@@ -61,3 +61,28 @@ Add only when a pass needs it (see README for the commands):
 
 - **chrome-devtools** — for `/design-floor` (Core Web Vitals, network, console).
 - **figma-dev-mode** — for design handoff, and only while the Figma desktop app is running.
+
+---
+
+## Sandbox environment
+
+Notes on the managed remote execution environment this repo runs in, so future
+sessions don't re-discover them the hard way:
+
+- **Chromium is pre-installed** at the stable symlink `/opt/pw-browsers/chromium`
+  (→ the versioned bundled build; `PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers`).
+  Use it directly — do **not** run `npx playwright install`.
+- **Browser downloads are blocked.** `playwright install <channel>` /
+  `install-browser` can't fetch anything; the pre-installed Chromium is all
+  there is. Don't rely on Google Chrome or chrome-for-testing being present.
+- **Playwright MCP must use `--executable-path`, not `--browser chromium`.**
+  `--browser chromium` resolves to a self-managed *chrome-for-testing* build
+  that isn't installed (and can't be downloaded), so it fails. `.mcp.json`
+  passes `--executable-path /opt/pw-browsers/chromium` to point the server at
+  the bundled binary. After changing `.mcp.json`, the MCP server must be
+  reconnected/restarted to pick it up — the client may not expose reconnect
+  controls, in which case a fresh session boots with the fixed config.
+- **External navigation goes through the agent proxy**, so `browser_navigate`
+  to a live public URL can fail TLS/proxy checks. Screenshot **localhost dev
+  servers** (`http://localhost:PORT`) for the `/design-build` loop — that's the
+  intended path anyway and sidesteps the proxy entirely.
