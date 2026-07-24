@@ -1,8 +1,8 @@
 import "./style.css";
 // One Song-serif weight covers every CJK role (seal, realm names, ledger, accents).
-// The chinese-simplified subset is a single ~1.5 MB file per weight, so we load
-// exactly one and never block first paint on it (see boot()).
-import "@fontsource/noto-serif-sc/chinese-simplified-600.css";
+// The @font-face lives in style.css, pointing at a build-time subset of Noto
+// Serif SC cut down to exactly the glyphs this page draws (~5 KB). We never
+// block first paint on it (see boot()).
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 import "@fontsource/ibm-plex-mono/latin-600.css";
@@ -119,7 +119,9 @@ ro.observe($(".stage"));
 // when it arrives; the static (reduced-motion) form gets one repaint on load.
 boot();
 if (document.fonts) {
-  document.fonts.load('600 20px "Noto Serif SC"').then(() => {
+  // Pass the CJK glyphs explicitly: the face is unicode-range-restricted to
+  // CJK, so a Latin probe string would resolve without ever fetching it.
+  document.fonts.load('600 20px "Noto Serif SC"', "万道园化神炼气筑基金丹元婴观象台世众炁读运行静").then(() => {
     if (reduced) renderer.draw(world, 0, true);
   }).catch(() => undefined);
 }

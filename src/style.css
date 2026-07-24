@@ -1,3 +1,16 @@
+/* Noto Serif SC, subset at build time to the exact CJK glyphs the page draws
+   (see scripts/subset-font.mjs): ~1.5 MB → ~5 KB. The unicode-range is kept
+   CJK-only so mixed spans (e.g. "化神 BREAKTHROUGHS") let their Latin fall
+   through to the system serif, exactly as the full fontsource face did. */
+@font-face {
+  font-family: "Noto Serif SC";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./fonts/noto-serif-sc-subset.woff2") format("woff2");
+  unicode-range: U+3000-303F, U+4E00-9FFF;
+}
+
 :root {
   --field: #17140e;
   --field-2: #100e09;
@@ -343,8 +356,13 @@ body {
 .led-row[tabindex]:active {
   background-color: rgba(138, 117, 80, 0.24);
 }
+/* Focus ring is ink — the engraving color, the high-contrast inert material on
+   the porcelain readout the rows sit on. Cinnabar stays reserved for life.
+   (Porcelain, the inert material on the dark FIELD, is invisible here on
+   porcelain; verified.) The bronze inset bar and verdigris canvas response
+   remain the secondary focus cues. */
 .led-row[tabindex]:focus-visible {
-  outline: 2px solid var(--cinnabar);
+  outline: 2px solid var(--ink);
   outline-offset: -2px;
 }
 .led-row.is-active {
