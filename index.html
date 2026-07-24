@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317140e'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%238A7550' stroke-width='1.4'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%238A7550' stroke-width='1'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%23B5372A'/%3E%3C/svg%3E"
+    />
+    <title>万道园 · 观象台 — Ten Thousand Dao Garden</title>
+    <meta
+      name="description"
+      content="An observatory onto 万道园: an artificial-life world where agents accumulate qi and ascend through five cultivation realms. The core realm, 化神, is sealed — nobody has broken through."
+    />
+  </head>
+  <body>
+    <div class="instrument">
+      <header class="rail">
+        <div class="mark">
+          <svg class="seal" viewBox="0 0 52 70" role="img" aria-label="万道园 seal">
+            <rect x="2.5" y="2.5" width="47" height="65" rx="7" fill="none" stroke="var(--bronze)" stroke-width="2.4" />
+            <rect x="6" y="6" width="40" height="58" rx="4.5" fill="none" stroke="var(--bronze)" stroke-width="0.8" opacity="0.7" />
+            <text class="seal-glyph" x="26" y="19">万</text>
+            <text class="seal-glyph" x="26" y="38.5">道</text>
+            <text class="seal-glyph" x="26" y="58">园</text>
+          </svg>
+          <div class="mark-text">
+            <h1 class="wordmark">WÀN DÀO YUÁN</h1>
+            <p class="tagline">Ten Thousand Dao Garden — an artificial-life observatory</p>
+          </div>
+        </div>
+        <div class="epoch-badge">
+          <span class="live" data-live>· 运行 RUNNING</span>
+          <span class="obs">观象台 · OBSERVATORY</span>
+        </div>
+      </header>
+
+      <main class="stage">
+        <canvas
+          id="armillary"
+          aria-label="A live armillary of 万道园. Five concentric realms; agents ascend inward as qi accrues. The central realm 化神 is sealed and empty."
+        ></canvas>
+      </main>
+
+      <aside class="readout" aria-label="World readout">
+        <div class="metrics">
+          <div class="tile">
+            <span class="tile-k">EPOCH<i>世</i></span>
+            <span class="tile-v" id="m-tick" data-num>—</span>
+          </div>
+          <div class="tile">
+            <span class="tile-k">LIVING<i>众</i></span>
+            <span class="tile-v" id="m-living" data-num>—</span>
+          </div>
+          <div class="tile tile--wide">
+            <span class="tile-k">Σ QI<i>炁</i></span>
+            <span class="tile-v" id="m-qi" data-num>—</span>
+          </div>
+          <div class="tile tile--sealed">
+            <span class="tile-k">化神 BREAKTHROUGHS</span>
+            <span class="tile-v" id="m-huashen">0</span>
+            <span class="tile-note">the seal holds</span>
+          </div>
+        </div>
+
+        <ol class="ledger" id="ledger" aria-label="Realm census, outer to core"></ol>
+
+        <p class="colophon">
+          The garden runs whether or not it is watched. Cinnabar marks life alone —
+          a qi pulse, a breakthrough, the sealed core. Everything else is inert
+          bronze and ink.
+        </p>
+      </aside>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

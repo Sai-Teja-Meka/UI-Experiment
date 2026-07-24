@@ -12,13 +12,56 @@ it gets `/clear`ed between passes (see Workflow).
 
 ## Design Direction
 
-> Fill the `[bracketed]` fields before starting a real page. Until they're set, treat them
-> as blocking TODOs — an unset direction *is* the generic-output failure mode.
+> **LOCKED** — chosen in `/design-brief`, Direction ② 观象台 ("The Bronze Instrument").
+> Do not treat as generic; every choice below survived an anti-default audit. If a build
+> pass wants to change one of these, re-open the brief — don't drift.
 
-- **Subject:** [your product]. **Audience:** [who]. The page's single job: [what].
-- **Palette (locked):** [4–6 named hex values]
-- **Type:** [display face] for headlines (used with restraint), [body face], [mono] for data
-- **Signature element:** [the ONE memorable thing — everything else stays quiet]
+- **Subject:** 万道园 (Ten Thousand Dao Garden) — an artificial-life simulation where agents
+  accumulate qi and break through cultivation realms. **Audience:** technically curious
+  developers and ALife enthusiasts. The page's single job: make a visitor feel they are
+  looking through a window into a world that runs *without them* — an **observatory, not a
+  landing page**. No marketing hero, no CTA shouting; the page is instrumentation observing
+  a running world.
+
+- **Palette (locked):** the page *is* a bronze astronomical instrument (cf. Beijing 古观象台
+  armillaries) with porcelain readout inlays. Cinnabar is life — it appears **nowhere except
+  where life crosses a threshold** (qi pulse, breakthrough seal, the sealed 化神). Everything
+  else is inert bronze + ink + porcelain.
+  - `bronze-dark  #4A4030` — instrument housing, deepest structure
+  - `bronze       #8A7550` — engraved scales, ring rules, thresholds
+  - `porcelain    #E6E4D9` — readout inlay panels, the ground of data
+  - `ink          #161918` — engraving, text, agent bodies
+  - `cinnabar     #B5372A` — **life only**: qi pulse, breakthrough flare/seal, sealed 化神
+  - `verdigris    #6E8570` — bronze patina; secondary / inactive / dormant state
+
+- **Type:** three roles, and the real decision is *vertical Song serif carrying the Chinese
+  script as display* with mono reserved strictly for live telemetry.
+  - *Display* — **Noto Serif SC** (Song, set vertical for realm names) + a carved-**seal**
+    万道园 wordmark delivered as an SVG asset (seal-script fonts aren't installable here).
+  - *Body / labels* — **IBM Plex Mono**-forward: the page is an instrument, so labeling reads
+    as engraving; a humanist sans (Inter) only for any running prose.
+  - *Data* — **IBM Plex Mono**, bronze-on-porcelain, for tick count, agent count, Σqi,
+    breakthrough tally.
+
+- **Signature element:** a **radial armillary simulation** — one live `<canvas>` where the
+  five realms are concentric bronze rings: 炼气 at the outer edge, **化神 the sealed core at
+  dead center**, with 筑基 · 金丹 · 元婴 between. Agents ascend *inward* (cultivation is
+  向内求, the inward turn), qi accumulation shown on each agent, threshold crossings marked in
+  cinnabar. The core is empty and sealed: the world has **zero breakthroughs to 化神**, and
+  that unreached center must read as *unattained*, not merely "last in a list." The sim is
+  real — it runs without the visitor, and keeps running whether or not they watch.
+
+  - **Responsive thesis — the armillary UNROLLS, it does not shrink.** At narrow widths the
+    concentric rings become a **vertical bore / cross-section**: 炼气 at the top of the
+    scroll, the sealed **化神 core at the bottom**. *Inward becomes downward.* This is the
+    same instrument cut open, not a squeezed circle. The build loop must verify **both forms**
+    — radial at **1440px**, unrolled bore at **390px** — and neither is a degraded version of
+    the other.
+  - **Fallback clause (evidence-gated).** If, after *honest* iteration, the radial form cannot
+    be defended at mobile widths, fall back to the **①+② hybrid**: the top-down **porcelain
+    basin** (ink agents as tea-leaves-from-above) with a **sealed-center 化神**, preserving the
+    zero-breakthroughs truth. Invoke this **only with screenshot evidence that ② failed at
+    390px — never preemptively.** The default is to make the unrolled bore work.
 
 ### Always in force (not negotiable per-project)
 
@@ -29,6 +72,15 @@ it gets `/clear`ed between passes (see Workflow).
   something true about the content.
 - **Quality floor:** responsive down to 360px · visible focus states on every interactive
   element · `prefers-reduced-motion` respected with a fully usable static version.
+
+### Future directions (reserved — not for this page)
+
+- **③ 墨分五色 ("Five Shades of Ink").** A right-to-left handscroll (手卷) where an agent's
+  realm *is* its ink density — the ink-painting maxim 墨分五色 mapped one-to-one onto the five
+  realms, wash → black; cinnabar appears only as the breakthrough chop and the sealed 化神;
+  bronze reduced to a single hairline. Highest creative ceiling, highest legibility/mobile
+  risk. **Hold for a later page, once house-style exists** and there's an established identity
+  to push against — not a first build.
 
 ---
 
